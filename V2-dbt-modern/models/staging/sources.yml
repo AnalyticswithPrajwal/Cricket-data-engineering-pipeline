@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: cricket_raw
+    database: CRICKET_ANALYTICS
+    schema: RAW
+
+    tables:
+      - name: RAW_DATA
+        description: "Raw cricket JSON files ingested from AWS S3 through Snowpipe."
