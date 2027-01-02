@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: stg_raw_data
+    description: "Base staging model exposing raw cricket JSON data ingested through Snowpipe."
+
+  - name: stg_match_info
+    description: "Extracts match-level information including date, venue, teams, format, toss and match result."
+
+  - name: stg_teams
+    description: "Extracts team names from match JSON information."
+
+  - name: stg_players
+    description: "Extracts player names, team associations and registry player identifiers."
+
+  - name: stg_match_innings
+    description: "Extracts innings-level information including batting team and target details."
+
+  - name: stg_deliveries
+    description: "Flattens cricket innings into one row per delivery, including runs, extras and wicket counts."
+
+  - name: dim_teams
+    description: "Dimension table containing unique cricket team names."
+    columns:
+      - name: team_name
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_matches
+    description: "Dimension table containing match details and results."
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_deliveries
+    description: "Fact table containing one row per cricket delivery."
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+
+  - name: fact_player_match_stats
+    description: "Player-level batting performance aggregated by match."
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+      - name: player_name
+        data_tests:
+          - not_null
+      - name: runs_scored
+        data_tests:
+          - not_null
+
+  - name: fact_team_match_stats
+    description: "Team innings-level performance including runs, extras and run rate."
+    columns:
+      - name: match_id
+        data_tests:
+          - not_null
+      - name: innings_number
+        data_tests:
+          - not_null
+      - name: batting_team
+        data_tests:
+          - not_null
